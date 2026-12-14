@@ -43,7 +43,7 @@ export const journey: JourneyStep[] = [
   {
     period: '2026 – 2027',
     title: 'BUT MMI — 3e année',
-    place: 'IUT de Blois',
+    place: 'IUT de Blois · parcours Design d’expérience et d’interface',
     kind: 'Formation',
     text: 'Objectif : approfondir la communication visuelle, la retouche photo et les supports imprimés.',
   },

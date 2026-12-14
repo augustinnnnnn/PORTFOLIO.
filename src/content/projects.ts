@@ -39,7 +39,7 @@ export type Project = {
   shortTitle?: string
   /** Phrase d'accroche et note sous le grand titre de la vitrine. */
   showcase?: { claim: string; note: string }
-  gallery?: { src: string; caption: string }[]
+  gallery?: { src: string; caption: string; video?: string }[]
   role?: string
   duration?: string
   client?: string
@@ -50,6 +50,24 @@ export type Project = {
   learnings?: string
   improvements?: string[]
   images?: { src: string; caption: string }[]
+  /** Vidéo de démonstration (lecture muette, en boucle, quand elle est à l'écran). */
+  video?: { src: string; poster: string; caption: string }
+  /**
+   * Sections visuelles du panneau détaillé, dans l'ordre.
+   * layout : 'wide' (une image par ligne), 'grid' (2 colonnes, la 1re en large),
+   *          'steps' (séquence numérotée), 'phones' (captures mobiles en cadres de téléphone).
+   */
+  sections?: { title: string; text?: string; layout: 'wide' | 'grid' | 'steps' | 'phones'; images: { src: string; caption: string }[] }[]
+  /** Points techniques à valoriser. */
+  tech?: { title: string; text: string }[]
+  /** Chiffres clés. */
+  stats?: { value: string; label: string }[]
+  /** Liste de ce que j'ai appris (remplace `learnings` si présent). */
+  learningsList?: string[]
+  /** Mention affichée sous le titre (ex. projet fictif). */
+  notice?: string
+  /** Crédits affichés en bas du panneau. */
+  credits?: string[]
 }
 
 const demoProcess = [
@@ -59,6 +77,164 @@ const demoProcess = [
 ]
 
 export const projects: Project[] = [
+  {
+    id: 'uniqlo-elden-ring',
+    title: 'UNIQLO × ELDEN RING',
+    shortTitle: 'UNIQLO × ELDEN RING',
+    category: 'Projet étudiant · Site e-commerce de campagne',
+    year: '2026',
+    cover: '/images/projets/uniqlo-elden-ring/01-hero.webp',
+    coverSmall: '/images/projets/uniqlo-elden-ring/01-hero-sm.webp',
+    coverAlt: 'Hero du site UNIQLO × ELDEN RING : titre « LifeWear, forgé dans l’Entre-terre » sur un paysage au crépuscule',
+    summary:
+      'Le site de campagne d’une collaboration fictive qui mêle le minimalisme d’UNIQLO (≈ 70 %) à l’atmosphère d’ELDEN RING (≈ 30 %) : 14 pièces rangées par région du jeu, présentées portées, avec fiche produit, choix de taille et panier fonctionnel.',
+    tags: ['Figma', 'HTML / CSS / JS', 'Playwright', 'Python', 'Claude Code'],
+    link: { label: 'Voir la maquette Figma', href: 'https://www.figma.com/design/4BhT3MkbBhEJ56e395PULI' },
+    layout: 'wide',
+    featured: true,
+    notice: 'Projet étudiant fictif et non commercial : cette collaboration n’existe pas.',
+    showcase: {
+      claim: 'LifeWear, forgé dans l’Entre-terre.',
+      note: 'On choisit une région du jeu, une lumière, une température — et la pièce suit.',
+    },
+    gallery: [
+      { src: '/images/projets/uniqlo-elden-ring/01-hero.webp', caption: 'Démo du site, en mouvement', video: '/videos/uniqlo-elden-ring-demo.mp4' },
+      { src: '/images/projets/uniqlo-elden-ring/03-region-mountaintops.webp', caption: 'Slider des régions — Mountaintops of the Giants' },
+      { src: '/images/projets/uniqlo-elden-ring/04-region-caelid.webp', caption: 'Slider des régions — Caelid' },
+      { src: '/images/projets/uniqlo-elden-ring/08-cartes-survol-dos.webp', caption: 'Cartes portées : face, puis dos au survol' },
+      { src: '/images/projets/uniqlo-elden-ring/10-vestiaire.webp', caption: 'Le vestiaire : scroll horizontal épinglé' },
+      { src: '/images/projets/uniqlo-elden-ring/16-fiche-produit.webp', caption: 'Fiche produit en tiroir' },
+    ],
+    role: 'Seul : direction artistique, UX/UI, maquettes Figma, intégration front-end',
+    duration: 'Septembre → décembre 2026',
+    client: 'BUT MMI · parcours Design d’expérience et d’interface',
+    context:
+      'Le brief : concevoir le site d’une collaboration entre une marque de mode et une licence de jeu vidéo, crédible comme une vraie campagne de marque. J’ai visé un équilibre de 70 % UNIQLO (clarté, espace, produit mis en avant) pour 30 % ELDEN RING (lumière dorée, brume, paysages), en évitant l’effet « site de jeu vidéo ». Idée directrice : traduire un monde, pas l’imprimer — partir des basiques LifeWear et n’y laisser entrer que ce qui survit au quotidien : une teinte, un signe, un récit au dos.',
+    process: [
+      { title: 'Analyse et références', text: 'Sites de campagne UNIQLO, collaborations mode × jeu vidéo, sites primés sur Awwwards ; choix de la structure et de l’équilibre entre les deux identités.' },
+      { title: 'Maquettes Figma', text: 'Design system (couleurs en variables, typographies), hero et slider des régions.' },
+      { title: 'Première intégration', text: 'Un site data-driven (toute la collection décrite dans un seul fichier de données) : slider, chapitres, fiche produit en tiroir, accessibilité.' },
+      { title: 'Contenus réels', text: 'Photos de vraies collaborations sous licence, visuels des 4 régions, titre du hero en français (« l’Entre-terre », nom officiel).' },
+      { title: 'Savoir renoncer', text: 'Une première version cachait 6 runes à collecter. Je l’ai retirée pour recentrer l’expérience sur la mode et la crédibilité commerciale.' },
+      { title: 'Refonte « campagne pro »', text: 'Photos portées par mannequin, section Vestiaire, récit de la collab, partenaires, footer complet, animations au scroll.' },
+      { title: 'E-commerce et vidéos', text: 'Panier complet (tailles, quantités, sous-total, commande simulée) ; le hero et chaque région passent en vidéo.' },
+      { title: 'Synchronisation Figma', text: 'Maquettes desktop 1440 et mobile 390 identiques au site, avec 5 états d’interaction.' },
+    ],
+    result:
+      'Un site responsive complet, du hero vidéo à la commande simulée, accompagné de sa maquette Figma desktop et mobile. Les vêtements sont présentés portés, comme sur un vrai site de mode, et tout le parcours d’achat fonctionne.',
+    learningsList: [
+      'Faire cohabiter deux identités de marque sans que l’une écrase l’autre : l’équilibre 70 / 30 a guidé chaque choix.',
+      'Penser un parcours d’achat complet — fiche, tailles, panier, confirmation — avec tous ses états, pas seulement les écrans idéaux.',
+      'Savoir renoncer à une idée, la gamification, quand elle dessert l’objectif.',
+      'Animer un site de façon immersive sans nuire à la performance ni à l’accessibilité.',
+      'Garder une maquette Figma et un site cohérents jusqu’au bout.',
+    ],
+    video: {
+      src: '/videos/uniqlo-elden-ring-demo.mp4',
+      poster: '/videos/uniqlo-elden-ring-demo-poster.webp',
+      caption: 'Parcours complet du site, du hero au footer (vidéo accélérée).',
+    },
+    sections: [
+      {
+        title: 'Vue d’ensemble',
+        text: 'Hero → slider des 4 régions → collection par chapitres → le vestiaire → la collab → les signatures → lettre d’information → footer.',
+        layout: 'wide',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/planche-desktop.webp', caption: 'Planche récapitulative des écrans desktop' },
+          { src: '/images/projets/uniqlo-elden-ring/02-prologue.webp', caption: 'Prologue : « Quatre terres. Quatorze pièces. Un monde traduit, pas imprimé. »' },
+        ],
+      },
+      {
+        title: 'Les quatre régions',
+        text: 'Une région par slide, chacune avec sa vidéo, une ambiance animée en particules (neige, braises, spores, poussière d’or), sa palette, ses matières, son prix d’appel à 9,90 € et 3 pièces portées. Transition en volet, défilement automatique avec pause, swipe et clavier.',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/03-region-mountaintops.webp', caption: '01 · Mountaintops of the Giants — neige' },
+          { src: '/images/projets/uniqlo-elden-ring/04-region-caelid.webp', caption: '02 · Caelid — braises' },
+          { src: '/images/projets/uniqlo-elden-ring/05-region-liurnia.webp', caption: '03 · Liurnia of the Lakes — spores lumineuses' },
+          { src: '/images/projets/uniqlo-elden-ring/06-region-altus.webp', caption: '04 · Altus Plateau — poussière d’or' },
+        ],
+      },
+      {
+        title: 'Présenter la mode',
+        text: 'Quatre chapitres teintés aux couleurs de leur région. Les cartes montrent le vêtement porté de face, puis de dos au survol, avec les mesures du mannequin ; les photos studio se fondent dans la teinte de la région (blend mode). Le vestiaire fige la section et fait défiler les 9 looks à l’horizontale.',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/07-chapitre-look.webp', caption: 'Chapitre : la vidéo de la région et un look posé comme un tirage photo' },
+          { src: '/images/projets/uniqlo-elden-ring/08-cartes-survol-dos.webp', caption: 'Cartes portées, survol = dos' },
+          { src: '/images/projets/uniqlo-elden-ring/09-index-filtres.webp', caption: 'Index filtrable des 14 pièces' },
+          { src: '/images/projets/uniqlo-elden-ring/10-vestiaire.webp', caption: 'Le vestiaire : scroll horizontal épinglé' },
+        ],
+      },
+      {
+        title: 'Le parcours d’achat',
+        text: 'Tiroir latéral (feuille remontante sur mobile), taille obligatoire, confirmation animée, panier conservé au rechargement et commande simulée avec numéro fictif — aucun paiement demandé.',
+        layout: 'steps',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/16-fiche-produit.webp', caption: 'Fiche produit' },
+          { src: '/images/projets/uniqlo-elden-ring/17-ajout-panier.webp', caption: 'Ajout au panier' },
+          { src: '/images/projets/uniqlo-elden-ring/18-panier.webp', caption: 'Panier' },
+          { src: '/images/projets/uniqlo-elden-ring/19-commande.webp', caption: 'Commande simulée' },
+        ],
+      },
+      {
+        title: 'Responsive',
+        text: 'Pensé de 1440 à 390 px, sans débordement horizontal : menu plein écran, slider au doigt, vestiaire en défilement tactile, fiche produit en feuille remontante.',
+        layout: 'phones',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/21-mobile-hero.webp', caption: 'Hero' },
+          { src: '/images/projets/uniqlo-elden-ring/22-mobile-slider.webp', caption: 'Slider' },
+          { src: '/images/projets/uniqlo-elden-ring/23-mobile-cartes.webp', caption: 'Cartes' },
+          { src: '/images/projets/uniqlo-elden-ring/24-mobile-vestiaire.webp', caption: 'Vestiaire' },
+          { src: '/images/projets/uniqlo-elden-ring/25-mobile-menu.webp', caption: 'Menu' },
+          { src: '/images/projets/uniqlo-elden-ring/26-mobile-fiche.webp', caption: 'Fiche produit' },
+          { src: '/images/projets/uniqlo-elden-ring/27-mobile-panier.webp', caption: 'Panier' },
+        ],
+      },
+      {
+        title: 'Récit et marques',
+        text: 'La collab racontée en 3 étapes reliées par un fil doré qui se dessine au scroll, puis l’écosystème du jeu : logos monochromes qui reprennent leur couleur au survol, avec la mention claire qu’il ne s’agit ni de partenaires ni de sponsors.',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/11-collab-recit.webp', caption: 'La collab : « Traduire un monde, pas l’imprimer »' },
+          { src: '/images/projets/uniqlo-elden-ring/12-collab-parti-pris.webp', caption: 'Le parti pris : garder la coupe, déplacer le détail' },
+          { src: '/images/projets/uniqlo-elden-ring/13-signatures-marques.webp', caption: 'Un univers, plusieurs signatures' },
+        ],
+      },
+      {
+        title: 'Navigation et détails',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/20-mega-menu.webp', caption: 'Méga-menu organisé par région' },
+          { src: '/images/projets/uniqlo-elden-ring/14-newsletter.webp', caption: 'Lettre d’information avec choix des régions (simulée)' },
+          { src: '/images/projets/uniqlo-elden-ring/15-footer.webp', caption: 'Footer commercial complet' },
+        ],
+      },
+    ],
+    tech: [
+      { title: 'Natif', text: 'HTML, CSS et JavaScript sans framework : 15 modules ES, 12 feuilles CSS, design tokens en variables CSS.' },
+      { title: 'Data-driven', text: 'Régions, pièces, photos, tailles et vidéos décrites dans un seul fichier ; slider, chapitres, index, méga-menu, vestiaire et panier en sont générés.' },
+      { title: 'Animations sans librairie', text: 'IntersectionObserver, canvas pour les particules, scroll horizontal épinglé, clip-path et transitions CSS.' },
+      { title: 'Vidéos maîtrisées', text: 'Lues seulement à l’écran, mises en pause hors écran, jamais chargées si l’on réduit les animations ou économise ses données.' },
+      { title: 'Accessibilité', text: 'prefers-reduced-motion partout, bouton pause (WCAG 2.2.2), clavier, <dialog> natifs avec retour du focus, contrastes vérifiés.' },
+      { title: 'Qualité', text: 'Environ 80 vérifications automatisées avec Playwright : navigation, slider, panier, vidéos, formulaires, mobile, aucune erreur JavaScript.' },
+      { title: 'Exports', text: 'Un script Python produit un dossier autonome, un HTML unique et une version figée pour l’import dans Figma.' },
+    ],
+    stats: [
+      { value: '4', label: 'régions' },
+      { value: '14', label: 'pièces' },
+      { value: '9', label: 'looks portés' },
+      { value: '5', label: 'vidéos' },
+      { value: '2', label: 'maquettes Figma + 5 états' },
+      { value: '≈ 3 800', label: 'lignes de code' },
+    ],
+    credits: [
+      'Projet étudiant fictif et non commercial. La collaboration UNIQLO × ELDEN RING n’existe pas ; aucune des marques citées n’a commandé ni validé ce projet.',
+      'ELDEN RING © Bandai Namco Entertainment Inc. / © FromSoftware, Inc. — visuels et vidéos des régions.',
+      'Photos portées et produits : Celio × Elden Ring et TORCH TORCH × Elden Ring, réutilisées à titre d’illustration. Noms des pièces et prix : fictifs.',
+      'Illustration d’origine du hero : Fantazyme. Logos : Wikimedia Commons (domaine public), marques de leurs détenteurs.',
+    ],
+  },
   {
     id: 'ferme-buissiere',
     title: 'Ferme de la Buissière',
@@ -71,7 +247,6 @@ export const projects: Project[] = [
     summary: 'Une ferme familiale du Loiret sans aucune communication : en 11 semaines de stage, j’ai créé sa charte graphique, son logo, son dépliant et son site WordPress.',
     tags: ['Illustrator', 'Canva', 'Figma', 'WordPress', 'Elementor'],
     layout: 'wide',
-    featured: true,
     showcase: {
       claim: 'Tout était à créer.',
       note: 'Stage de 2e année · identité visuelle, dépliant et site web d’une ferme du Loiret.',

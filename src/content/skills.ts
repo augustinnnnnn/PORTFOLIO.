@@ -40,13 +40,19 @@ export const skillCategories: SkillCategory[] = [
         name: 'JavaScript',
         glyph: 'Js',
         description: 'Rendre une page interactive : manipulation du DOM, événements, logique d’interface et premières animations.',
-        uses: ['Interactions', 'Consommation d’API', 'Logique front-end'],
+        uses: ['UNIQLO × ELDEN RING : 15 modules ES, sans framework', 'Panier et slider', 'Animations au scroll'],
       },
       {
         name: 'WordPress',
         glyph: 'Wp',
         description: 'Monter un site de A à Z : installation en local (XAMPP, phpMyAdmin), thème Astra, pages construites avec Elementor, extensions comme Safe SVG.',
         uses: ['Site de la Ferme de la Buissière', 'Elementor', 'Astra'],
+      },
+      {
+        name: 'Tests automatisés',
+        glyph: 'Pw',
+        description: 'Vérifier un site automatiquement avec Playwright : navigation, slider, panier, vidéos, formulaires, mobile et animations réduites.',
+        uses: ['≈ 80 vérifications (UNIQLO × ELDEN RING)', 'Playwright'],
       },
       {
         name: 'React',
@@ -96,7 +102,7 @@ export const skillCategories: SkillCategory[] = [
         name: 'Figma',
         glyph: 'Fg',
         description: 'Wireframes, maquettes haute fidélité, composants et prototypes interactifs.',
-        uses: ['Wireframes de 3 pages (stage)', 'Moodboard', 'Maquettes'],
+        uses: ['Design system en variables', 'Maquettes desktop 1440 / mobile 390', 'Wireframes (stage)'],
       },
       {
         name: 'Gestion de projet',
@@ -114,7 +120,7 @@ export const skillCategories: SkillCategory[] = [
         name: 'Accessibilité',
         glyph: 'Ac',
         description: 'Contrastes, navigation au clavier, textes alternatifs : concevoir pour tout le monde.',
-        uses: ['Bonnes pratiques', 'Audit simple'],
+        uses: ['Pause des animations (WCAG 2.2.2)', 'Clavier & <dialog>', 'prefers-reduced-motion'],
       },
     ],
   },

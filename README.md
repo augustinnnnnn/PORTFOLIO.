@@ -29,9 +29,10 @@ Tout le texte est dans `src/content/`. Les éléments marqués **À COMPLÉTER**
 1. Place l'image de couverture dans `public/images/projets/` (`.webp` conseillé, environ 1600 × 1000 px, moins de 250 Ko ; une version de 800 px de large va dans `coverSmall`).
 2. Dans `src/content/projects.ts`, copie un bloc existant et remplace les valeurs.
 3. Mets `placeholder: false` (ou supprime la ligne) : le badge « Exemple » disparaît.
-4. Pour en faire le projet phare : `featured: true` et une `gallery` de 3 à 6 images (et retire `featured` de l'ancien).
+4. Pour en faire le projet phare : `featured: true` et une `gallery` de 3 à 6 images (et retire `featured` de l'ancien). Une image de la galerie peut porter une `video`.
+5. Champs facultatifs pour une page riche : `video` (démo), `sections` (galeries par thème : `wide`, `grid`, `steps`, `phones`), `tech`, `stats`, `learningsList`, `notice`, `credits` — voir le projet UNIQLO × ELDEN RING comme modèle.
 
-Le premier projet, **Ferme de la Buissière** (stage de 2e année), est réel et sert de projet phare. Ses planches de présentation sont dans `public/images/projets/buissiere/` : elles ont été composées à partir du rapport de stage et du diaporama de soutenance, avec les coordonnées de la ferme floutées ou recadrées. Les cinq autres projets sont **des exemples** : remplace-les ou supprime-les.
+Le projet phare est **UNIQLO × ELDEN RING** (projet étudiant fictif, captures et vidéo dans `public/images/projets/uniqlo-elden-ring/` et `public/videos/`, crédits affichés dans son panneau). Le projet **Ferme de la Buissière** (stage de 2e année) est réel. Ses planches de présentation sont dans `public/images/projets/buissiere/` : elles ont été composées à partir du rapport de stage et du diaporama de soutenance, avec les coordonnées de la ferme floutées ou recadrées. Les cinq autres projets sont **des exemples** : remplace-les ou supprime-les.
 
 ### Contact
 

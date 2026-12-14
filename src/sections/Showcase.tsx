@@ -3,6 +3,7 @@ import { projects } from '../content/projects'
 import { journey } from '../content/journey'
 import { showcaseSection } from '../content/site'
 import { Rich } from '../components/Rich'
+import { AutoVideo } from '../components/AutoVideo'
 import { Brush, HandArrow, Scribble } from '../components/Hand'
 import { gsap, ScrollTrigger, prefersReducedMotion } from '../lib/motion'
 import { revealChars, revealUp } from '../lib/anim'
@@ -70,8 +71,8 @@ export function Showcase({ onOpen }: { onOpen: OpenProject }) {
       slides.forEach((s, i) => {
         if (i === 0) return
         tl.fromTo(s, { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', duration: 1, ease: 'power2.inOut' })
-          .fromTo(s.querySelector('img'), { scale: 1.3, xPercent: 10 }, { scale: 1, xPercent: 0, duration: 1, ease: 'power2.out' }, '<')
-          .to(slides[i - 1].querySelector('img'), { scale: 0.92, opacity: 0.4, duration: 1 }, '<')
+          .fromTo(s.querySelector('img, video'), { scale: 1.3, xPercent: 10 }, { scale: 1, xPercent: 0, duration: 1, ease: 'power2.out' }, '<')
+          .to(slides[i - 1].querySelector('img, video'), { scale: 0.92, opacity: 0.4, duration: 1 }, '<')
       })
     }, el)
     return () => ctx.revert()
@@ -85,7 +86,12 @@ export function Showcase({ onOpen }: { onOpen: OpenProject }) {
       </p>
       <div className="show__word-wrap">
         <HandArrow className="show__word-arrow" />
-        <h2 id="vitrine-title" className="show__word poster" aria-label={featured.title}>
+        <h2
+          id="vitrine-title"
+          className="show__word poster"
+          aria-label={featured.title}
+          style={{ '--chars': (featured.shortTitle ?? featured.title).length } as React.CSSProperties}
+        >
           {[...(featured.shortTitle ?? featured.title).toUpperCase()].map((c, i) => (
             <span className="ch" key={i} aria-hidden="true">
               {c === ' ' ? ' ' : c}
@@ -140,7 +146,7 @@ export function Showcase({ onOpen }: { onOpen: OpenProject }) {
           <div className="show__frame">
             {gallery.map((g, i) => (
               <figure className="show__slide" key={g.src + i} aria-hidden={i !== slide}>
-                <img src={g.src} alt={g.caption} loading="lazy" />
+                {g.video ? <AutoVideo src={g.video} poster={g.src} label={g.caption} /> : <img src={g.src} alt={g.caption} loading="lazy" />}
                 <figcaption className="micro">
                   <span className="gold">● {String(i + 1).padStart(2, '0')}</span> {g.caption}
                 </figcaption>

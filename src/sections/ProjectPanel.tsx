@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { projects, type Project } from '../content/projects'
 import { ArrowGlyph } from '../components/Glyphs'
+import { AutoVideo } from '../components/AutoVideo'
 import { gsap, prefersReducedMotion } from '../lib/motion'
 import { setScrollLocked } from '../lib/scroll'
 import './ProjectPanel.css'
@@ -110,6 +111,7 @@ export function ProjectPanel({ project, originRect, onClose, onNavigate }: Props
           </h2>
           <p className="panel__category panel__fade">{project.category}</p>
           {project.placeholder && <span className="placeholder-badge panel__fade">Projet de démonstration — contenu à remplacer</span>}
+          {project.notice && <span className="placeholder-badge panel__fade">{project.notice}</span>}
         </div>
       </div>
 
@@ -191,13 +193,23 @@ export function ProjectPanel({ project, originRect, onClose, onNavigate }: Props
           <section className="panel__block panel__fade">
             <h3 className="micro">Résultat</h3>
             <p>{project.result}</p>
-            {project.learnings && (
+            {project.learnings && !project.learningsList && (
               <p>
                 <strong>Ce que j’en retiens : </strong>
                 {project.learnings}
               </p>
             )}
           </section>
+          {project.learningsList && (
+            <section className="panel__block panel__fade">
+              <h3 className="micro">Ce que j’ai appris</h3>
+              <ul className="panel__list">
+                {project.learningsList.map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
+              </ul>
+            </section>
+          )}
           {project.improvements && (
             <section className="panel__block panel__fade">
               <h3 className="micro">Avec le recul, j’améliorerais</h3>
@@ -211,6 +223,62 @@ export function ProjectPanel({ project, originRect, onClose, onNavigate }: Props
         </div>
       </div>
 
+      {project.video && (
+        <section className="panel__video panel__wrap" aria-label="Vidéo de démonstration">
+          <h3 className="micro">Démo</h3>
+          <AutoVideo src={project.video.src} poster={project.video.poster} label={project.video.caption} controls />
+          <p className="micro">{project.video.caption}</p>
+        </section>
+      )}
+
+      {project.sections?.map((sec) => (
+        <section key={sec.title} className={`panel__section panel__section--${sec.layout} panel__wrap`}>
+          <header className="panel__section-head">
+            <h3 className="poster">{sec.title}</h3>
+            {sec.text && <p>{sec.text}</p>}
+          </header>
+          <div className="panel__section-media">
+            {sec.images.map((im, i) => (
+              <figure key={im.src + i}>
+                {sec.layout === 'steps' && <span className="panel__step poster">{String(i + 1).padStart(2, '0')}</span>}
+                <div className={sec.layout === 'phones' ? 'panel__phone' : undefined}>
+                  <img src={im.src} alt={im.caption} loading="lazy" decoding="async" />
+                </div>
+                <figcaption className="micro">{im.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {(project.tech || project.stats) && (
+        <section className="panel__tech panel__wrap">
+          {project.stats && (
+            <ul className="panel__stats" aria-label="Chiffres clés">
+              {project.stats.map((st) => (
+                <li key={st.label}>
+                  <span className="poster gold">{st.value}</span>
+                  <span className="micro">{st.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {project.tech && (
+            <div>
+              <h3 className="poster">Technique &amp; accessibilité</h3>
+              <dl className="panel__techlist">
+                {project.tech.map((t) => (
+                  <div key={t.title}>
+                    <dt className="micro gold">{t.title}</dt>
+                    <dd>{t.text}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
+        </section>
+      )}
+
       {project.images && (
         <section className="panel__gallery panel__wrap" aria-label="Galerie du projet">
           <h3 className="micro">Galerie</h3>
@@ -221,6 +289,15 @@ export function ProjectPanel({ project, originRect, onClose, onNavigate }: Props
                 <span className="gold">{String(i + 1).padStart(2, '0')}</span> {im.caption}
               </figcaption>
             </figure>
+          ))}
+        </section>
+      )}
+
+      {project.credits && (
+        <section className="panel__credits panel__wrap" aria-label="Crédits et mentions">
+          <h3 className="micro">Crédits &amp; mentions</h3>
+          {project.credits.map((c) => (
+            <p key={c}>{c}</p>
           ))}
         </section>
       )}
