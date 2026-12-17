@@ -345,6 +345,12 @@ export const projects: Project[] = [
     ],
     result:
       'Un site complet et cohérent, de l’accueil au paiement, avec une identité sombre et chaleureuse — noir et orange — qui évoque la salle de cinéma.',
+    learningsList: [
+      'Concevoir un parcours de réservation complet — séance, billets, panier, paiement — en pensant à ce que l’utilisateur doit voir à chaque étape : un total, une confirmation, un moyen de revenir en arrière.',
+      'Prendre en main WordPress et Elementor sur un projet complet, avec de nombreuses pages qui partagent les mêmes sections.',
+      'Partir d’une maquette avant de construire, pour savoir où va chaque élément.',
+      'Créer une ambiance qui évoque un lieu, sombre et chaleureuse, sans qu’elle prenne le pas sur la programmation.',
+    ],
     video: {
       src: '/videos/cine-lumiere-demo.mp4',
       poster: '/videos/cine-lumiere-demo-poster.webp',
