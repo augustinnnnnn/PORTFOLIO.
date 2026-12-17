@@ -58,8 +58,9 @@ export type Project = {
    *          'steps' (séquence numérotée), 'phones' (captures mobiles en cadres de téléphone).
    */
   sections?: { title: string; text?: string; layout: 'wide' | 'grid' | 'steps' | 'phones'; images: { src: string; caption: string }[] }[]
-  /** Points techniques à valoriser. */
+  /** Points techniques à valoriser, et le titre du bloc (par défaut « Technique & accessibilité »). */
   tech?: { title: string; text: string }[]
+  techTitle?: string
   /** Chiffres clés. */
   stats?: { value: string; label: string }[]
   /** Liste de ce que j'ai appris (remplace `learnings` si présent). */
@@ -315,6 +316,92 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'cine-lumiere',
+    title: 'Ciné Lumière',
+    shortTitle: 'Ciné Lumière',
+    category: 'BUT MMI · Site WordPress / Elementor',
+    year: '2026',
+    cover: '/images/projets/cine-lumiere/02-films.webp',
+    coverSmall: '/images/projets/cine-lumiere/02-films-sm.webp',
+    coverAlt: 'Page « Films à l’affiche » du site Ciné Lumière : cartes de films sur fond noir avec accents orange',
+    summary:
+      'Le site d’un cinéma art et essai de Vierzon, réalisé seul sous WordPress avec Elementor : programmation, événements culturels, fiches films, choix de séance et de billets, panier et commande.',
+    tags: ['WordPress', 'Elementor', 'Figma Make'],
+    link: { label: 'Voir la maquette Figma Make', href: 'https://www.figma.com/make/JRJPqYtMkVtAaKbio8iSc9/Art-house-Cinema-Website-UI' },
+    layout: 'wide',
+    notice: 'Projet étudiant fictif : ce site n’est pas en ligne et n’est pas affilié au cinéma.',
+    role: 'Seul : conception, design et réalisation sous WordPress / Elementor',
+    duration: 'Mars 2026 · BUT MMI 2e année, semestre 4',
+    client: 'Ciné Lumière, Vierzon (18) · site fictif',
+    context:
+      'Le sujet : créer avec WordPress et Elementor le site d’un cinéma. J’ai choisi le Ciné Lumière de Vierzon, un cinéma art et essai du Berry. L’objectif : donner envie de sortir au cinéma et permettre de réserver simplement, de la programmation jusqu’au paiement.',
+    process: [
+      { title: 'La maquette', text: 'L’interface et le parcours de réservation conçus d’abord sur Figma Make.' },
+      { title: 'La structure WordPress', text: 'Sept rubriques — Accueil, Films, Événements, Tarifs, À propos, Partenaires, Contact — construites avec Elementor.' },
+      { title: 'La programmation', text: 'Les films à l’affiche en cartes (genre, durée, date) et une page par film : synopsis, réalisatrice, séances disponibles.' },
+      { title: 'Les événements culturels', text: 'Avant-premières, Ciné Berry, Goûté Magique : des cartes avec date, salle, intervenants et tarif « à partir de ».' },
+      { title: 'La réservation', text: 'Choix d’une séance, billets par tarif (plein, réduit, étudiant) avec total en direct, ajout au panier confirmé par une notification.' },
+      { title: 'Le panier et la commande', text: 'Récapitulatif, quantités et frais de service, puis formulaire de contact et paiement simulé.' },
+    ],
+    result:
+      'Un site complet et cohérent, de l’accueil au paiement, avec une identité sombre et chaleureuse — noir et orange — qui évoque la salle de cinéma.',
+    video: {
+      src: '/videos/cine-lumiere-demo.mp4',
+      poster: '/videos/cine-lumiere-demo-poster.webp',
+      caption: 'Parcours du site : accueil, programmation, événements, fiche film, réservation, panier et paiement. Démo filmée sur la version publiée depuis Figma Make, identique au site WordPress.',
+    },
+    sections: [
+      {
+        title: 'L’accueil et la programmation',
+        text: 'Une avant-première mise en avant dès l’arrivée, puis les films à l’affiche et les événements culturels, chacun avec un accès direct à la réservation.',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/cine-lumiere/02-films.webp', caption: 'Films à l’affiche' },
+          { src: '/images/projets/cine-lumiere/01-accueil.webp', caption: 'Accueil : l’avant-première du moment' },
+          { src: '/images/projets/cine-lumiere/03-evenements.webp', caption: 'Événements culturels' },
+        ],
+      },
+      {
+        title: 'Le cinéma et ses partenaires',
+        text: 'Une page qui présente le lieu et ses valeurs (accessibilité, engagement local, transmission, convivialité), ses partenaires et un pied de page complet.',
+        layout: 'grid',
+        images: [
+          { src: '/images/projets/cine-lumiere/04-a-propos.webp', caption: 'Un cinéma au cœur du Berry : valeurs et partenaires' },
+          { src: '/images/projets/cine-lumiere/05-partenariat-footer.webp', caption: 'Appel aux partenariats et pied de page' },
+        ],
+      },
+      {
+        title: 'De la fiche film au paiement',
+        text: 'Le parcours de réservation en six écrans : choisir son film et sa séance, ses billets, vérifier son panier, puis finaliser la commande.',
+        layout: 'steps',
+        images: [
+          { src: '/images/projets/cine-lumiere/06-fiche-film.webp', caption: 'Fiche film et séances disponibles' },
+          { src: '/images/projets/cine-lumiere/07-seances-billets.webp', caption: 'Choix de la séance et des billets' },
+          { src: '/images/projets/cine-lumiere/08-ajout-panier.webp', caption: 'Total en direct et ajout au panier' },
+          { src: '/images/projets/cine-lumiere/09-panier.webp', caption: 'Panier et récapitulatif' },
+          { src: '/images/projets/cine-lumiere/10-commande.webp', caption: 'Informations de contact' },
+          { src: '/images/projets/cine-lumiere/11-paiement.webp', caption: 'Paiement simulé' },
+        ],
+      },
+    ],
+    stats: [
+      { value: '7', label: 'rubriques' },
+      { value: '3', label: 'tarifs' },
+      { value: '4', label: 'étapes de réservation' },
+    ],
+    techTitle: 'Technique',
+    tech: [
+      { title: 'WordPress & Elementor', text: 'Les pages sont construites avec Elementor, en sections réutilisées d’une page à l’autre.' },
+      { title: 'Parcours de réservation', text: 'Séance, billets, panier, commande : un total et une confirmation à chaque étape.' },
+      { title: 'Navigation', text: 'Menu complet en en-tête, panier toujours accessible, pied de page avec programmation, contact et mentions légales.' },
+    ],
+    credits: [
+      'Projet étudiant fictif réalisé en BUT MMI. Le Ciné Lumière de Vierzon existe : il n’a ni commandé ni validé ce site, qui n’a pas été mis en ligne.',
+      'Titres de films, affiches et photos utilisés à titre d’illustration ; ils restent la propriété de leurs ayants droit.',
+      'La démo est filmée sur la version publiée depuis Figma Make, identique au site WordPress / Elementor.',
+    ],
+  },
+  {
     id: 'projet-1',
     title: 'Atlas',
     category: 'Exemple · Site vitrine',
@@ -373,38 +460,6 @@ export const projects: Project[] = [
     summary: 'Emplacement de démonstration pour un projet web animé ou interactif.',
     tags: ['JavaScript', 'Animation'],
     layout: 'offset',
-    placeholder: true,
-    context: 'Contexte du projet à compléter.',
-    process: demoProcess,
-    result: 'Résultat à compléter.',
-  },
-  {
-    id: 'projet-5',
-    title: 'Lumen',
-    category: 'Exemple · Motion design',
-    year: '20XX',
-    cover: '/images/relic-tree.webp',
-    coverSmall: '/images/relic-tree-sm.webp',
-    coverAlt: 'Visuel d’ambiance temporaire : arbre doré lumineux dans la nuit',
-    summary: 'Emplacement de démonstration pour une vidéo, une animation ou un projet audiovisuel.',
-    tags: ['After Effects', 'Montage'],
-    layout: 'tall',
-    placeholder: true,
-    context: 'Contexte du projet à compléter.',
-    process: demoProcess,
-    result: 'Résultat à compléter.',
-  },
-  {
-    id: 'projet-6',
-    title: 'Orbite',
-    category: 'Exemple · Projet personnel',
-    year: '20XX',
-    cover: '/images/relic-tower.webp',
-    coverSmall: '/images/relic-tower-sm.webp',
-    coverAlt: 'Visuel d’ambiance temporaire : tour isolée au-dessus d’une mer de nuages',
-    summary: 'Emplacement de démonstration pour un projet personnel qui te tient à cœur.',
-    tags: ['À définir'],
-    layout: 'wide',
     placeholder: true,
     context: 'Contexte du projet à compléter.',
     process: demoProcess,

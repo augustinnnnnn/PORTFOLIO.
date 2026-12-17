@@ -265,7 +265,7 @@ export function ProjectPanel({ project, originRect, onClose, onNavigate }: Props
           )}
           {project.tech && (
             <div>
-              <h3 className="poster">Technique &amp; accessibilité</h3>
+              <h3 className="poster">{project.techTitle ?? 'Technique & accessibilité'}</h3>
               <dl className="panel__techlist">
                 {project.tech.map((t) => (
                   <div key={t.title}>

@@ -46,7 +46,7 @@ export const skillCategories: SkillCategory[] = [
         name: 'WordPress',
         glyph: 'Wp',
         description: 'Monter un site de A à Z : installation en local (XAMPP, phpMyAdmin), thème Astra, pages construites avec Elementor, extensions comme Safe SVG.',
-        uses: ['Site de la Ferme de la Buissière', 'Elementor', 'Astra'],
+        uses: ['Site de la Ferme de la Buissière', 'Site Ciné Lumière', 'Elementor', 'Astra'],
       },
       {
         name: 'Tests automatisés',
