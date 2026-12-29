@@ -77,7 +77,7 @@ export const skillCategories: SkillCategory[] = [
         name: 'Charte graphique',
         glyph: 'Cg',
         description: 'Construire l’identité d’une marque à partir d’un moodboard : palette, typographies et règles d’usage, appliquées ensuite à tous les supports.',
-        uses: ['Charte Ferme de la Buissière : 7 teintes, 3 polices', 'Moodboard'],
+        uses: ['Charte Ferme de la Buissière : 7 teintes, 3 polices', 'DA de l’appli Blois Go : palette, typos, mascotte', 'Moodboard'],
       },
       {
         name: 'Typographie',
@@ -102,7 +102,7 @@ export const skillCategories: SkillCategory[] = [
         name: 'Figma',
         glyph: 'Fg',
         description: 'Wireframes, maquettes haute fidélité, composants et prototypes interactifs.',
-        uses: ['Design system en variables', 'Maquettes desktop 1440 / mobile 390', 'Wireframes (stage)'],
+        uses: ['Application mobile Blois Go : 14 écrans', 'Design system en variables', 'Maquettes desktop 1440 / mobile 390', 'Wireframes (stage)'],
       },
       {
         name: 'Gestion de projet',
