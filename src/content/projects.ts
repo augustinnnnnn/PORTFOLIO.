@@ -137,6 +137,26 @@ export const projects: Project[] = [
     },
     sections: [
       {
+        title: 'De la maquette Figma au site',
+        text: 'Avant d’écrire une ligne de code, j’ai construit le site dans Figma : un premier zoning pour poser la structure, puis des maquettes haute fidélité où les visuels sont d’abord réservés, enfin la version finale, desktop 1440 et mobile 390, tenue identique au site.',
+        layout: 'steps',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/figma-01-zoning.webp', caption: 'Zoning : la structure des chapitres, images encore hachurées' },
+          { src: '/images/projets/uniqlo-elden-ring/figma-02-maquette-slider.webp', caption: 'Maquette du slider : mise en page et typographie, visuels réservés' },
+          { src: '/images/projets/uniqlo-elden-ring/figma-03-slider-final.webp', caption: 'Maquette finale : les pièces portées prennent place' },
+          { src: '/images/projets/uniqlo-elden-ring/figma-04-hero.webp', caption: 'Hero en maquette, titre encore en anglais avant sa traduction en « l’Entre-terre »' },
+        ],
+      },
+      {
+        title: 'Le fichier Figma',
+        text: 'Trois pages : design system et composants, desktop 1440, mobile 390, avec les états d’interaction du parcours d’achat.',
+        layout: 'wide',
+        images: [
+          { src: '/images/projets/uniqlo-elden-ring/figma-05-page-complete.webp', caption: 'La page desktop complète dans Figma, découpée en colonnes' },
+          { src: '/images/projets/uniqlo-elden-ring/figma-06-zoning-mobile.webp', caption: 'Première idée mobile pendant le zoning : « Sur mobile, quatre ancres »' },
+        ],
+      },
+      {
         title: 'Vue d’ensemble',
         text: 'Hero → slider des 4 régions → collection par chapitres → le vestiaire → la collab → les signatures → lettre d’information → footer.',
         layout: 'wide',
